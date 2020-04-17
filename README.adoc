@@ -1,0 +1,109 @@
+= eprintf: printf implementation in ANSI C
+
+This project is an educational implementation of `printf` family function in
+C89. It is not intended to be used in real contexts.
+
+I decided to implement these functions after I had read "The C Programing
+Language 2° Edition" of Brian Kernighan and Dennis Ritchie. I do not have much
+experience with C, so the code is certainly bad or filled with undefined
+behaviours, so please do not use it!
+
+I have implemented the functions `printf, `fprintf` and `sprintf` as `e_printf`,
+`e_fprintf` and `e_sprintf`. I've also implemented the equivalent functions
+`vprintf, `vfprintf` and `vsprintf` as `e_vprintf, `e_vfprintf` and
+`e_vsprintf`.
+
+You can find the declarations inside `src/e_printf.h` and the implementations in
+`src/e_printf.c`.
+
+WARNING: Use only ASCII text, other characters encodings (like UTF-8) are not
+supported!
+
+== How to build
+
+You can run tests with `make check`. I've used
+link:https://libcheck.github.io/check/index.html[check], a popular unit testing
+library for C programs (if you are on Fedora you can do it `sudo dnf install
+check`).
+
+You can compile the static version with `make libeprintf.a`, but the Makefile
+compiles by default only the dynamic version `libeprintf.so`.
+
+You can install the library with `make install`, you can control the install
+directory with `DESTDIR` variable, by default is root `/` (e.g. `DESTDIR=tmp
+make install` installs the library under `tmp` relative directory).
+
+== Design
+
+My two main objectives are:
+
+1. Do not use dynamic memory allocation (like `malloc`);
+2. Write modularized code;
+3. Write portable code without use machine dependent behaviour.
+
+I think I've reached the first and second objectives successfully, but with a
+cost of performance (I used recursion heavily). I tried to reach the third
+objective, but I had many issue with floating point numbers, so I am not sure
+I've reached it.
+
+I choose to follow a Linux-like coding style, because I like it.
+
+== Compliance with ANSI C
+
+I tried to be as close as possible with C89, but my implementation doesn't
+support all features:
+
+* `d`, `i`, `o`, `x`, `X`, `u`, `c`, `s`, `n` and `%` conversion specifier are
+fully supported with all flags and length modifier;
+* `f`, `e`, `E`, `g` and `G` are partially supported, they don't do rounding and
+`L` length modifier is not supported.
+* `p` is not supported (because it is machine dependent).
+
+I had issues with floating point because there are not good tools in C89 to
+handle these numbers (for example the existence of `NaN` or `inf`). To support
+floating point I could go to machine dependent functions and number
+representation, but I tried to write a portable implementation.
+
+== Example
+
+You can compile the following source code with `gcc -leprintf -lm <source
+name>`. `-lm` is required because my library calls some math functions to handle
+floating point numbers. You can also compile with the static version.
+
+```
+#include <eprintf.h>
+
+int main(void)
+{
+        int n;
+        char buf[50];
+
+        n = e_printf("Hello %-15.20s %g\n", "world", 0.232443211);
+
+        e_printf("Retval = %5d\n", n);
+
+        e_sprintf(buf, "%f %c %n", 50.23, 'I', &n);
+
+        puts(buf);
+
+        e_fprintf(stdout, "Value: %#.10X\n", 3422);
+
+        return 0;
+}
+```
+
+It will print:
+
+```
+Hello world           0.232443
+Retval =    31
+50.229999 I 
+Value: 00000000XD5E
+```
+
+== License
+
+Copyright 2020 © 2020 Emanuele Petriglia <inbox@emanuelepetriglia.com>
+
+All right reserved. This project is licensed under the MIT license. See LICENSE
+for more information.
