@@ -1,20 +1,22 @@
 = eprintf: printf implementation in ANSI C
+Emanuele Petriglia <inbox@emanuelepetriglia.com>
+:source-highlighter: rouge
 
 This project is an educational implementation of `printf` family function in
 C89. It is not intended to be used in real contexts.
 
-I decided to implement these functions after I had read "The C Programing
-Language 2° Edition" of Brian Kernighan and Dennis Ritchie. I do not have much
+I decided to implement these functions after I had read _The C Programing
+Language 2° Edition_ of Brian Kernighan and Dennis Ritchie. I do not have much
 experience with C, so the code is certainly bad or filled with undefined
 behaviours, so please do not use it!
 
-I have implemented the functions `printf, `fprintf` and `sprintf` as `e_printf`,
-`e_fprintf` and `e_sprintf`. I've also implemented the equivalent functions
-`vprintf, `vfprintf` and `vsprintf` as `e_vprintf, `e_vfprintf` and
+I have implemented the functions `printf`, `fprintf` and `sprintf` as
+`e_printf`, `e_fprintf` and `e_sprintf`. I've also implemented the equivalent
+functions `vprintf`, `vfprintf` and `vsprintf` as `e_vprintf, `e_vfprintf` and
 `e_vsprintf`.
 
-You can find the declarations inside `src/e_printf.h` and the implementations in
-`src/e_printf.c`.
+You can find the declarations inside link:src/eprintf.h[`src/eprintf.h`] and the
+implementations in link:src/eprintf.c[`src/e_printf.c`].
 
 WARNING: Use only ASCII text, other characters encodings (like UTF-8) are not
 supported!
@@ -66,11 +68,13 @@ representation, but I tried to write a portable implementation.
 
 == Example
 
-You can compile the following source code with `gcc -leprintf -lm <source
-name>`. `-lm` is required because my library calls some math functions to handle
+You can compile the following source code with `gcc -leprintf -lm example.c`.
+`-lm` is required because my library calls some math functions to handle
 floating point numbers. You can also compile with the static version.
 
-```
+.example.c
+[source,c]
+----
 #include <eprintf.h>
 
 int main(void)
@@ -90,7 +94,7 @@ int main(void)
 
         return 0;
 }
-```
+----
 
 It will print:
 
@@ -103,7 +107,7 @@ Value: 00000000XD5E
 
 == License
 
-Copyright 2020 © 2020 Emanuele Petriglia <inbox@emanuelepetriglia.com>
+Copyright © 2020 Emanuele Petriglia <inbox@emanuelepetriglia.com>
 
-All right reserved. This project is licensed under the MIT license. See LICENSE
-for more information.
+All right reserved. This project is licensed under the MIT license. See
+link:LICENSE[LICENSE] for more information.
