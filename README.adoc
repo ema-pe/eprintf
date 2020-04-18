@@ -25,15 +25,15 @@ supported!
 
 You can run tests with `make check`. I've used
 link:https://libcheck.github.io/check/index.html[check], a popular unit testing
-library for C programs (if you are on Fedora you can do it `sudo dnf install
-check`).
+library for C programs (if you are on Fedora you can do it
+`sudo dnf install check`).
 
 You can compile the static version with `make libeprintf.a`, but the Makefile
 compiles by default only the dynamic version `libeprintf.so`.
 
 You can install the library with `make install`, you can control the install
-directory with `DESTDIR` variable, by default is root `/` (e.g. `DESTDIR=tmp
-make install` installs the library under `tmp` relative directory).
+directory with `DESTDIR` variable, by default is root `/` (e.g.
+`DESTDIR=tmp make install` installs the library under `tmp` relative directory).
 
 == Design
 
