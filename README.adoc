@@ -12,7 +12,7 @@ behaviours, so please do not use it!
 
 I have implemented the functions `printf`, `fprintf` and `sprintf` as
 `e_printf`, `e_fprintf` and `e_sprintf`. I've also implemented the equivalent
-functions `vprintf`, `vfprintf` and `vsprintf` as `e_vprintf, `e_vfprintf` and
+functions `vprintf`, `vfprintf` and `vsprintf` as `e_vprintf`, `e_vfprintf` and
 `e_vsprintf`.
 
 You can find the declarations inside link:src/eprintf.h[`src/eprintf.h`] and the
