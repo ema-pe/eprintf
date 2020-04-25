@@ -4,6 +4,8 @@
  * All rights reserved. This file is licensed under the MIT license. See LICENSE
  * file for more information.
  */
+#include "eprintf.h"
+
 #include <assert.h>
 #include <stdio.h>
 #include <stdarg.h>
@@ -12,8 +14,6 @@
 #include <limits.h>
 #include <stdlib.h>
 #include <math.h> /* For printing floating points. */
-
-#include "eprintf.h"
 
 /*
  * Custom macros.
