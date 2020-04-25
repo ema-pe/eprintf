@@ -201,7 +201,8 @@ static int e_str_to_int(char *str, int *result)
         long parsed;
         int chrs_read;
 
-        assert(str != NULL && result != NULL && (*str == '-' || isdigit(*str)));
+        assert(str != NULL && result != NULL
+               && (*str == '-' || isdigit((unsigned char)*str)));
 
         if ((parsed = strtol(str, &end, 10)) > INT_MAX || parsed < INT_MIN)
                 return -1;
@@ -1147,7 +1148,8 @@ static int e_parse_field_width(struct e_print_data *data, char *str, va_list ap)
 
         assert(data != NULL && str != NULL);
 
-        if (*str == '\0' || *str == '.' || (!isdigit(*str) && *str != '*'))
+        if (*str == '\0' || *str == '.'
+            || (!isdigit((unsigned char)*str) && *str != '*'))
                 return 0; /* No field width found. */
 
         if (*str == '*') {
@@ -1190,7 +1192,7 @@ static int e_parse_precision(struct e_print_data *data, char *str, va_list ap)
         if (*str == '*') {
                 chrs_read++;
                 precision = va_arg(ap, int);
-        } else if (isdigit(*str) || *str == '-') {
+        } else if (isdigit((unsigned char)*str) || *str == '-') {
                 if ((chrs_read += e_str_to_int(str, &precision)) == -1)
                         return E_PRINT_ERROR;
         } else { /* Only a single period '.'. */
