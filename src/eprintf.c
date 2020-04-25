@@ -1331,7 +1331,7 @@ static int e_print_generic_int(struct e_print_data *data,
                                char chr,
                                va_list ap)
 {
-        union { long l; unsigned long lu; } value;
+        union { void *p; long l; unsigned long lu; } value;
         int base;
 
         assert(data != NULL);
@@ -1340,10 +1340,22 @@ static int e_print_generic_int(struct e_print_data *data,
         if (data->fmt.precision >= 0 && data->fmt.flag.zero_pad)
                 data->fmt.flag.zero_pad = 0;
 
+        /*
+         * A pointer in C89 can be converted to an integer, but the size of
+         * integer may be not sufficent (in C99 there is 'intptr_t').
+         */
+        if (chr == 'p') {
+                if (sizeof(void *) > sizeof(unsigned long))
+                        return E_PRINT_ERROR;
+
+                data->fmt.flag.alternative_output = 1;
+        }
+
         /* Precalculate the base for unsigned value. */
         switch (chr) {
                 case 'X':
                 case 'x':
+                case 'p':
                         base = 16;
                         break;
                 case 'o':
@@ -1361,6 +1373,11 @@ static int e_print_generic_int(struct e_print_data *data,
          * 'int' (es. 'short' becomes 'int').
          */
         switch (chr) {
+                case 'p':
+                        value.p = va_arg(ap, void *);
+                        value.lu = (unsigned long)value.p;
+
+                        return e_print_unsigned_long(data, value.lu, base);
                 case 'd':
                 case 'i':
                         if (data->fmt.length_modifier == 'l')
@@ -1412,6 +1429,7 @@ static int e_print_generic_value(struct e_print_data *data,
                 case 'u':
                 case 'o':
                 case 'x':
+                case 'p':
                         return e_print_generic_int(data, chr, ap);
                 case 'c':
                         return e_print_char(data, (unsigned)va_arg(ap, int));

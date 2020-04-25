@@ -95,6 +95,18 @@ START_TEST(test_star)
 }
 END_TEST
 
+START_TEST(test_pointer)
+{
+        int p1 = 2422;
+        double p2 = 2343.43322;
+        char c = '4';
+
+        check_printf("%p", &p1);
+        check_printf("%p", &p2);
+        check_printf("%p", &c);
+}
+END_TEST
+
 Suite *make_e_printf_special_suite(void)
 {
         Suite *suite = suite_create("e_printf_special");
@@ -103,6 +115,9 @@ Suite *make_e_printf_special_suite(void)
         tcase_add_test(test, test_save_integer);
         tcase_add_test(test, test_literal_percent);
         tcase_add_test(test, test_star);
+
+        if (sizeof(void *) <= sizeof(unsigned long))
+                tcase_add_test(test, test_pointer);
 
         suite_add_tcase(suite, test);
         return suite;
