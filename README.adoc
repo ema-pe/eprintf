@@ -18,6 +18,11 @@ functions `vprintf`, `vfprintf` and `vsprintf` as `e_vprintf`, `e_vfprintf` and
 You can find the declarations inside link:src/eprintf.h[`src/eprintf.h`] and the
 implementations in link:src/eprintf.c[`src/e_printf.c`].
 
+The git repository is available online on both
+link:https://gitlab.com/ema-pe/eprintf[GitLab] and
+link:https://github.com/ema-pe/eprintf[GitHub]. However, GitHub is a
+**read-only mirror** of GitLab.
+
 WARNING: Use only ASCII text, other characters encodings (like UTF-8) are not
 supported!
 
